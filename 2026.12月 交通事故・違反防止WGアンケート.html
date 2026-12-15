@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026.12月　交通事故・違反防止WG</title>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #f7f9fc;
+    color: #333;
+  }
+  h1 { font-size: 1.4rem; text-align: center; color: #1a365d; }
+  .section-label {
+    text-align: center;
+    font-weight: bold;
+    color: #2b6cb0;
+    margin: 20px 0 10px;
+    font-size: 1.1rem;
+    display: none;
+  }
+  .section-label.show { display: block; }
+  .question {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: none;
+  }
+  .question.active { display: block; }
+  .question h3 { margin-top: 0; font-size: 1.05rem; }
+  label { display: block; margin: 8px 0; cursor: pointer; }
+  .explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: #e8f4fd;
+    border-left: 4px solid #3182ce;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .explanation.show { display: block; }
+  .mark {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .mark.correct { color: #2f855a; }
+  .mark.wrong { color: #c53030; }
+  button {
+    background: #2b6cb0;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    flex: 1;
+    margin-top: 10px;
+  }
+  button:disabled { background: #a0aec0; cursor: not-allowed; }
+  #prevBtn { background: #718096; }
+  #nextBtn, #prevBtn, #submitBtn { display: none; }
+  .button-group { display: flex; gap: 10px; }
+  #submitBtn { width: 100%; }
+  #result { margin-top: 20px; text-align: center; font-weight: bold; }
+  .progress { text-align: center; font-size: 0.9rem; color: #666; margin-bottom: 10px; }
+  .note { font-size: 0.85rem; color: #666; text-align: center; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<h1>2026.12月　交通事故・違反防止WG</h1>
+<p style="text-align:center; font-size:0.9rem;">車を運転する方を対象とした簡単なアンケートです。<br>1問ずつ回答してください。回答後すぐに解説が表示されます。</p>
+<div class="progress" id="progress">名前入力</div>
+
+<div class="section-label" id="confirmLabel">【確認問題】</div>
+
+<form id="quizForm">
+
+  <!-- 名前入力 -->
+  <div class="question active" data-q="0" id="nameStep">
+    <h3>お名前を入力してください</h3>
+    <input type="text" name="name" id="nameInput" placeholder="例：山田太郎" required style="width:100%; padding:12px; border-radius:6px; border:1px solid #ccc; font-size:1rem;">
+  </div>
+
+  <!-- 1 -->
+  <div class="question" data-q="1">
+    <h3>1. 今年、スタッドレスタイヤ（または冬用タイヤ）に交換しましたか？</h3>
+    <label><input type="radio" name="q1" value="すでに交換済み"> すでに交換済み</label>
+    <label><input type="radio" name="q1" value="これから交換する予定"> これから交換する予定</label>
+    <label><input type="radio" name="q1" value="雪が降る地域に行かないので不要"> 雪が降る地域に行かないので不要</label>
+    <div class="explanation" id="exp1">
+      冬道ではスタッドレスタイヤの装着が基本です。タイヤの購入・交換の手配は済んでますか？早めの交換をしましょう！
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="question" data-q="2">
+    <h3>2. 冬道で「雪が降っていないから大丈夫」と思ってノーマルタイヤで走ったことはありますか？</h3>
+    <label><input type="radio" name="q2" value="ある"> ある</label>
+    <label><input type="radio" name="q2" value="ない"> ない</label>
+    <div class="explanation" id="exp2">
+      雪が積もっていなくても、凍結路面をノーマルタイヤで走行すると法令違反になることがあります。道路交通法第71条に基づき、各都道府県の公安委員会が防滑措置を義務付けています。埼玉県では「埼玉県道路交通法施行細則第10条第9号」で、積雪又は凍結によりすべるおそれがある道路ではすべり止めの措置を講ずることが定められています。
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="question" data-q="3">
+    <h3>3. 今年の「年末の交通安全運動」を知っていますか？</h3>
+    <label><input type="radio" name="q3" value="よく知っている"> よく知っている</label>
+    <label><input type="radio" name="q3" value="聞いたことがある"> 聞いたことがある</label>
+    <label><input type="radio" name="q3" value="知らない"> 知らない</label>
+    <div class="explanation" id="exp3">
+      年末は交通事故が多発する時期です。各自治体で交通安全運動が実施されており、主な重点は「夕暮れ時・夜間の事故防止」「飲酒運転の根絶」「高齢者・子どもの安全確保」などです。ポスター掲出や街頭啓発、チラシ配布などの活動が行われています。
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="question" data-q="4">
+    <h3>4. 夕暮れ時（薄暮時間帯）に運転する際、ライトを早めに点けることを意識していますか？</h3>
+    <label><input type="radio" name="q4" value="いつも意識している"> いつも意識している</label>
+    <label><input type="radio" name="q4" value="時々意識する"> 時々意識する</label>
+    <label><input type="radio" name="q4" value="ほとんど意識していない"> ほとんど意識していない</label>
+    <div class="explanation" id="exp4">
+      警察庁の統計では、死亡事故は17時台〜19時台に多く発生します。日の入り前後1時間の「薄暮時間帯」では、自動車対歩行者の死亡事故が昼間の約4倍になり、特に10〜12月に集中しています。早めのライト点灯が推奨されています。
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="question" data-q="5">
+    <h3>5. 「飲酒運転4しない運動」を知っていますか？</h3>
+    <label><input type="radio" name="q5" value="よく知っている"> よく知っている</label>
+    <label><input type="radio" name="q5" value="何となく知っている"> 何となく知っている</label>
+    <label><input type="radio" name="q5" value="知らない"> 知らない</label>
+    <div class="explanation" id="exp5">
+      「運転しない・酒を出さない・車を貸さない・同乗しない」の4つを守ることが大切です。
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="question" data-q="6">
+    <h3>6. 飲酒運転は、運転した本人だけでなく「酒を出した人」「車を貸した人」「同乗した人」も罰則の対象になることを知っていますか？</h3>
+    <label><input type="radio" name="q6" value="知っている"> 知っている</label>
+    <label><input type="radio" name="q6" value="知らなかった"> 知らなかった</label>
+    <label><input type="radio" name="q6" value="なんとなく知っていた"> なんとなく知っていた</label>
+    <div class="explanation" id="exp6">
+      道路交通法第65条により、車両の提供・酒類の提供・同乗も禁止されており、罰則の対象になります。
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="question" data-q="7">
+    <h3>7. 冬道では「スピードを1割落とす」「車間距離を2倍」「3分早めに出発」といった考え方があることを知っていますか？</h3>
+    <label><input type="radio" name="q7" value="知っている"> 知っている</label>
+    <label><input type="radio" name="q7" value="なんとなく知っている"> なんとなく知っている</label>
+    <label><input type="radio" name="q7" value="知らなかった"> 知らなかった</label>
+    <div class="explanation" id="exp7">
+      「いち・にっ・さん運動」として、冬道の安全運転でよく推奨される考え方です。覚えておきましょう。
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="question" data-q="8">
+    <h3>8. 年末年始に長距離運転をする予定があります。あなたはどうしますか？</h3>
+    <label><input type="radio" name="q8" value="余裕を持って出発し、休憩も入れる"> 余裕を持って出発し、途中で休憩も入れる</label>
+    <label><input type="radio" name="q8" value="なるべく早く着きたいので、休憩は最小限"> なるべく早く着きたいので、休憩は最小限にする</label>
+    <label><input type="radio" name="q8" value="長距離の予定がない"> 長距離の予定がない</label>
+    <div class="explanation" id="exp8">
+      長距離運転では疲労が事故の原因になりやすいです。余裕を持った出発と休憩が大切です。
+    </div>
+  </div>
+
+  <!-- 9 確認問題 -->
+  <div class="question" data-q="9">
+    <h3>9. 忘年会の帰り、同僚が「少し飲んだけど大丈夫」と言って運転しようとしています。あなたはどうしますか？</h3>
+    <label><input type="radio" name="q9" value="運転をやめるよう強く止める" data-correct="true"> 運転をやめるよう強く止める（代行やタクシーを勧める）</label>
+    <label><input type="radio" name="q9" value="一応注意はするが、本人の判断に任せる" data-correct="false"> 一応注意はするが、本人の判断に任せる</label>
+    <label><input type="radio" name="q9" value="特に何もしない" data-correct="false"> 特に何もしない</label>
+    <div class="explanation" id="exp9">
+      <div class="mark" id="mark9"></div>
+      道路交通法第65条により、酒気を帯びた者への車両提供・酒類提供・同乗も禁止されています。周囲の人も罰則の対象になります。
+    </div>
+  </div>
+
+  <!-- 10 自由記述1 -->
+  <div class="question" data-q="10">
+    <h3>10. 今後、議題として取り上げてほしい内容はありますか？</h3>
+    <textarea name="q10" rows="4" style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;" placeholder="自由にご記入ください"></textarea>
+    <div class="explanation" id="exp10">
+      ご意見ありがとうございます。今後の活動の参考にさせていただきます。
+    </div>
+  </div>
+
+  <!-- 11 自由記述2 -->
+  <div class="question" data-q="11">
+    <h3>11. 事故・違反対策として有効な手段を何か1つ以上挙げてください</h3>
+    <textarea name="q11" rows="4" style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;" placeholder="自由にご記入ください"></textarea>
+    <div class="explanation" id="exp11">
+      ご意見ありがとうございます。今後の活動の参考にさせていただきます。
+    </div>
+  </div>
+
+  <div class="button-group">
+    <button type="button" id="prevBtn">前の質問へ</button>
+    <button type="button" id="nextBtn">次の質問へ</button>
+  </div>
+  <button type="submit" id="submitBtn">回答を送信する</button>
+</form>
+
+<div id="result"></div>
+<p class="note">※ 回答内容は交通事故対策委員会に送信されます。</p>
+
+<script>
+  const EMAILJS_PUBLIC_KEY = "pZvdSmyClpLJ5adL3";
+  const EMAILJS_SERVICE_ID = "service_il7ecmj";
+  const EMAILJS_TEMPLATE_ID = "template_vjsmy9g";
+
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+
+  const questions = document.querySelectorAll(".question");
+  const nextBtn = document.getElementById("nextBtn");
+  const prevBtn = document.getElementById("prevBtn");
+  const submitBtn = document.getElementById("submitBtn");
+  const progress = document.getElementById("progress");
+  const confirmLabel = document.getElementById("confirmLabel");
+  let current = 0;
+  const total = questions.length;
+
+  function showQuestion(index) {
+    questions.forEach((q, i) => q.classList.toggle("active", i === index));
+    if (index === 0) {
+      progress.textContent = "名前入力";
+    } else {
+      progress.textContent = `${index} / 11`;
+    }
+    nextBtn.style.display = "none";
+    prevBtn.style.display = index > 0 ? "block" : "none";
+    submitBtn.style.display = "none";
+    document.querySelectorAll(".explanation").forEach(e => e.classList.remove("show"));
+
+    if (index === 9) {
+      confirmLabel.classList.add("show");
+    } else {
+      confirmLabel.classList.remove("show");
+    }
+
+    const currentQ = questions[index];
+    if (index === 0) {
+      const nameVal = document.getElementById("nameInput").value.trim();
+      if (nameVal) nextBtn.style.display = "block";
+    } else {
+      const checked = currentQ.querySelector('input[type="radio"]:checked');
+      if (checked) {
+        const qNum = parseInt(currentQ.dataset.q);
+        const exp = document.getElementById("exp" + qNum);
+        if (exp) {
+          exp.classList.add("show");
+          if (qNum === 9) {
+            const mark = document.getElementById("mark9");
+            if (mark) {
+              mark.textContent = checked.dataset.correct === "true" ? "○" : "×";
+              mark.className = "mark " + (checked.dataset.correct === "true" ? "correct" : "wrong");
+            }
+          }
+        }
+        if (index < total - 1) nextBtn.style.display = "block";
+      }
+      // 自由記述の場合は入力があればボタン表示（最後は送信）
+      const ta = currentQ.querySelector("textarea");
+      if (ta && ta.value.trim()) {
+        const expId = "exp" + parseInt(currentQ.dataset.q);
+        const exp = document.getElementById(expId);
+        if (exp) exp.classList.add("show");
+        if (index < total - 1) nextBtn.style.display = "block";
+        else submitBtn.style.display = "block";
+      }
+    }
+  }
+
+  document.getElementById("nameInput").addEventListener("input", function() {
+    if (current === 0 && this.value.trim()) {
+      nextBtn.style.display = "block";
+    } else if (current === 0) {
+      nextBtn.style.display = "none";
+    }
+  });
+
+  document.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radio.addEventListener("change", function() {
+      const qNum = parseInt(this.closest(".question").dataset.q);
+      const exp = document.getElementById("exp" + qNum);
+      if (exp) {
+        exp.classList.add("show");
+        if (qNum === 9) {
+          const mark = document.getElementById("mark9");
+          if (mark) {
+            mark.textContent = this.dataset.correct === "true" ? "○" : "×";
+            mark.className = "mark " + (this.dataset.correct === "true" ? "correct" : "wrong");
+          }
+        }
+      }
+      if (current < total - 1) {
+        nextBtn.style.display = "block";
+      } else {
+        submitBtn.style.display = "block";
+      }
+      prevBtn.style.display = current > 0 ? "block" : "none";
+    });
+  });
+
+  // 自由記述の入力監視
+  document.querySelectorAll("textarea").forEach(ta => {
+    ta.addEventListener("input", function() {
+      const qDiv = this.closest(".question");
+      const qNum = parseInt(qDiv.dataset.q);
+      const exp = document.getElementById("exp" + qNum);
+      if (this.value.trim() !== "") {
+        if (exp) exp.classList.add("show");
+        if (current < total - 1) nextBtn.style.display = "block";
+        else submitBtn.style.display = "block";
+      } else {
+        if (exp) exp.classList.remove("show");
+        if (current === total - 1) submitBtn.style.display = "none";
+        else if (current < total - 1) nextBtn.style.display = "none";
+      }
+    });
+  });
+
+  prevBtn.addEventListener("click", function() {
+    if (current > 0) {
+      current--;
+      showQuestion(current);
+    }
+  });
+
+  nextBtn.addEventListener("click", function() {
+    if (current === 0) {
+      const nameVal = document.getElementById("nameInput").value.trim();
+      if (!nameVal) {
+        alert("お名前を入力してください。");
+        return;
+      }
+    } else {
+      const currentQ = questions[current];
+      const radios = currentQ.querySelectorAll('input[type="radio"]');
+      if (radios.length > 0) {
+        const answered = Array.from(radios).some(r => r.checked);
+        if (!answered) {
+          alert("回答を選択してください。");
+          return;
+        }
+      }
+      const ta = currentQ.querySelector("textarea");
+      if (ta && !ta.value.trim()) {
+        alert("回答を入力してください。");
+        return;
+      }
+    }
+    current++;
+    showQuestion(current);
+  });
+
+  document.getElementById("quizForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    // 最後の自由記述チェック
+    const lastTa = document.querySelector('textarea[name="q11"]');
+    if (lastTa && !lastTa.value.trim()) {
+      alert("11番の質問に回答してください。");
+      return;
+    }
+
+    const btn = submitBtn;
+    btn.disabled = true;
+    btn.textContent = "送信中...";
+
+    const formData = new FormData(this);
+    const answers = {};
+    for (let [key, value] of formData.entries()) {
+      answers[key] = value || "（未回答）";
+    }
+
+    const templateParams = {
+      name: answers.name || "（無名）",
+      q1: answers.q1 || "（未回答）",
+      q2: answers.q2 || "（未回答）",
+      q3: answers.q3 || "（未回答）",
+      q4: answers.q4 || "（未回答）",
+      q5: answers.q5 || "（未回答）",
+      q6: answers.q6 || "（未回答）",
+      q7: answers.q7 || "（未回答）",
+      q8: answers.q8 || "（未回答）",
+      q9: answers.q9 || "（未回答）",
+      q10: answers.q10 || "（記入なし）",
+      q11: answers.q11 || "（記入なし）",
+      timestamp: new Date().toLocaleString("ja-JP")
+    };
+
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+      .then(() => {
+        document.getElementById("result").innerHTML = 
+          '<p style="color:#2f855a;">送信完了しました。ご協力ありがとうございました！</p>';
+        btn.textContent = "送信済み";
+        questions.forEach(q => q.style.display = "none");
+        nextBtn.style.display = "none";
+        prevBtn.style.display = "none";
+        submitBtn.style.display = "none";
+        progress.style.display = "none";
+        confirmLabel.style.display = "none";
+      })
+      .catch((err) => {
+        console.error(err);
+        document.getElementById("result").innerHTML = 
+          '<p style="color:#c53030;">送信に失敗しました。時間をおいて再度お試しください。</p>';
+        btn.disabled = false;
+        btn.textContent = "回答を送信する";
+      });
+  });
+
+  showQuestion(0);
+</script>
+
+</body>
+</html>
